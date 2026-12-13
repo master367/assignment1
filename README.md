@@ -4,7 +4,21 @@
 > Built for **Advanced Frontend — Assignment 1** and aligned with the Master's dissertation:  
 > *"Intelligent methods for edge-based time series analysis for drowsiness detection"*
 
-![System Architecture Diagram](./docs/architecture-diagram.svg)
+## Architecture Overview
+
+```mermaid
+flowchart TB
+  Shell["App Shell (src/app/) — AppLayout, Redux Store, ServiceProvider DI"]
+  Auth["features/auth"]
+  Dash["features/dashboard"]
+  Tele["features/telemetry"]
+  Nodes["features/edgeNodes"]
+  Alerts["features/alertsSettings"]
+  Shared["Shared Layer (src/shared/) — EdgeApiService, Custom Hooks, UI Primitives"]
+
+  Shell --> Auth & Dash & Tele & Nodes & Alerts
+  Auth & Dash & Tele & Nodes & Alerts --> Shared
+```
 
 ---
 
@@ -22,15 +36,11 @@
 
 ```text
 assignment1/
-├── docs/
-│   ├── architecture-diagram.svg   # Vector system architecture diagram
-│   ├── ARCHITECTURE.md            # Component responsibilities & Mermaid sequence flows
-│   └── TECHNICAL_REPORT.md        # 5–7 page academic technical report (Tasks 1–4)
 ├── src/
 │   ├── app/
-│   │   ├── layout/                # AppLayout shell & ArchitectureView
+│   │   ├── layout/                # AppLayout shell
 │   │   ├── providers/             # ServiceContext (Dependency Injection)
-│   │   ├── styles/                # Dark-scientific CSS design system
+│   │   ├── styles/                # Minimalist CSS design tokens
 │   │   ├── App.tsx                # Root composition
 │   │   ├── hooks.ts               # Typed Redux hooks
 │   │   └── store.ts               # Redux Toolkit store + thunk extraArgument DI
@@ -85,10 +95,3 @@ npm test
 # Build optimized production bundle (outputs to dist/)
 npm run build
 ```
-
----
-
-## Deliverables Index
-- **System Architecture Diagram:** [docs/architecture-diagram.svg](./docs/architecture-diagram.svg)
-- **Architecture & Sequence Specification:** [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
-- **Technical Report (5–7 Pages):** [docs/TECHNICAL_REPORT.md](./docs/TECHNICAL_REPORT.md)
