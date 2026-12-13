@@ -1,34 +1,20 @@
-# EdgeDrowse Analytics
+# EdgeDrowse
 
-> **Modular React SPA for Edge-Based Time-Series Analysis and Drowsiness Detection**  
-> Built for **Advanced Frontend — Assignment 1** and aligned with the Master's dissertation:  
-> *"Intelligent methods for edge-based time series analysis for drowsiness detection"*
+Modular React + TypeScript Single Page Application for edge-based time-series analysis and drowsiness detection monitoring.
 
 ## Architecture Overview
 
-```mermaid
-flowchart TB
-  Shell["App Shell (src/app/) — AppLayout, Redux Store, ServiceProvider DI"]
-  Auth["features/auth"]
-  Dash["features/dashboard"]
-  Tele["features/telemetry"]
-  Nodes["features/edgeNodes"]
-  Alerts["features/alertsSettings"]
-  Shared["Shared Layer (src/shared/) — EdgeApiService, Custom Hooks, UI Primitives"]
+The codebase follows a **Feature-Based Modular Architecture** with strict **Container / Presenter** separation, **Redux Toolkit** for predictable asynchronous state, and **Dependency Injection** via React Context (`ServiceProvider`) and Redux `thunk.extraArgument`.
 
-  Shell --> Auth & Dash & Tele & Nodes & Alerts
-  Auth & Dash & Tele & Nodes & Alerts --> Shared
-```
-
----
-
-## Key Features & Modules
-
-1. **Authentication & Researcher Profile (`src/features/auth/`)** — Institutional role-based login gate (*Lead ML Researcher*, *Fleet Safety Operator*, *Embedded Edge Engineer*), editable profile metadata, and sign-out verification.
-2. **Fleet Dashboard & Edge Benchmarks (`src/features/dashboard/`)** — Executive KPIs, 24-hour circadian drowsiness trend, and Edge AI Pareto benchmark comparing `TinyTCN-INT8`, `1D-CNN-FP16`, `BiLSTM-Pruned`, and `MiniRocket-MCU`.
-3. **Time-Series Telemetry Explorer (`src/features/telemetry/`)** — Live 1 Hz simulated edge sensor streaming (`EAR`, EMA-filtered `EAR`, `PERCLOS`, `Head Pitch`, `HRV RMSSD`, `EEG Theta/Alpha Ratio`, `Inference Latency ms`) with scenario stress profiles and dynamic threshold overlays.
-4. **Edge Nodes & OTA Model Management (`src/features/edgeNodes/`)** — Register new edge hardware, calibrate per-subject baseline `EAR`, and hot-swap quantized inference models OTA.
-5. **Alerts & Detection Thresholds (`src/features/alertsSettings/`)** — Filterable drowsiness incident feed, hyperparameter sliders (`drowsinessThreshold`, `earThreshold`, `windowSizeSec`), and a live **REST API Chaos & Latency Simulator** (`HTTP 503` toggle) to demonstrate loading skeletons and error recovery.
+| Layer | Directory | Responsibility |
+| :--- | :--- | :--- |
+| **Application Shell** | `src/app/` | Store configuration, Dependency Injection provider, top masthead layout, global styles |
+| **Auth & Profile** | `src/features/auth/` | Role-based login gate and researcher profile management |
+| **Fleet Dashboard** | `src/features/dashboard/` | Fleet KPIs, 24h circadian drowsiness trend, edge model F1/latency benchmarks |
+| **Time-Series Telemetry** | `src/features/telemetry/` | Live 1 Hz simulated edge signal streaming (`EAR`, `PERCLOS`, `EEG/HRV`, `Pitch/Latency`) |
+| **Edge Devices** | `src/features/edgeNodes/` | Hardware inventory, baseline calibration, OTA quantized model swapping |
+| **Alerts & Settings** | `src/features/alertsSettings/` | Incident feed, detection threshold sliders, simulated API latency & 503 error controls |
+| **Shared Layer** | `src/shared/` | Domain contracts, `EdgeApiService` (`IEdgeApiService`), custom hooks, stateless UI primitives |
 
 ---
 
@@ -38,9 +24,9 @@ flowchart TB
 assignment1/
 ├── src/
 │   ├── app/
-│   │   ├── layout/                # AppLayout shell
+│   │   ├── layout/                # Top masthead shell (AppLayout)
 │   │   ├── providers/             # ServiceContext (Dependency Injection)
-│   │   ├── styles/                # Minimalist CSS design tokens
+│   │   ├── styles/                # Theme variables and layout styles
 │   │   ├── App.tsx                # Root composition
 │   │   ├── hooks.ts               # Typed Redux hooks
 │   │   └── store.ts               # Redux Toolkit store + thunk extraArgument DI
@@ -51,15 +37,16 @@ assignment1/
 │   │   ├── edgeNodes/             # model/, components/ (Presenters), containers/, index.ts
 │   │   └── alertsSettings/        # model/, components/ (Presenters), containers/, index.ts
 │   ├── shared/
-│   │   ├── api/                   # EdgeApiService (IEdgeApiService) & mockDatabase
+│   │   ├── api/                   # EdgeApiService (IEdgeApiService) & mock signal generator
 │   │   ├── hooks/                 # useTimeSeriesStream, useSlidingWindowAnalysis, useDebouncedCallback
 │   │   ├── types/                 # Domain & thunk TypeScript contracts
-│   │   └── ui/                    # AsyncStateBoundary, Panel, StatCard, Badge
-│   └── __tests__/                 # Vitest async state, DI & signal-processing tests
+│   │   └── ui/                    # AsyncStateBoundary, ChartTooltip, Panel, StatCard, Badge
+│   └── __tests__/                 # Vitest async state, DI & sliding-window tests
 ├── index.html
 ├── package.json
 ├── tsconfig.json
-└── vite.config.ts
+├── vite.config.ts
+└── vitest.config.ts
 ```
 
 ---
@@ -67,19 +54,16 @@ assignment1/
 ## Installation & Execution
 
 ### Prerequisites
-- **Node.js `>= 20`** (verified with `v22.12.0` via `nvm`)
+- **Node.js `>= 20`** (tested with `v22.12.0`)
 - **npm `>= 10`**
 
 ### Setup & Run
 
 ```bash
-# 1. Select Node 22 (if using nvm on Windows)
-nvm use 22.12.0
-
-# 2. Install dependencies
+# Install dependencies
 npm install
 
-# 3. Start local development server
+# Start local development server
 npm run dev
 ```
 
@@ -92,6 +76,6 @@ npm run typecheck
 # Run automated architecture, async state, and sliding-window tests
 npm test
 
-# Build optimized production bundle (outputs to dist/)
+# Build production bundle (outputs to dist/)
 npm run build
 ```
