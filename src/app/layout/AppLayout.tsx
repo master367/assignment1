@@ -9,7 +9,7 @@ import {
   Sun,
   User,
 } from 'lucide-react';
-import { ApiSimulationConfig } from '@/shared';
+import { AccessLevel, ApiSimulationConfig } from '@/shared';
 
 export type AppRoute =
   | 'dashboard'
@@ -25,6 +25,7 @@ interface AppLayoutProps {
   selectedNodeName: string;
   researcherName: string;
   researcherRole: string;
+  accessLevel: AccessLevel;
   apiSimulation: ApiSimulationConfig;
   onToggleApiError: () => void;
   children: React.ReactNode;
@@ -47,6 +48,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   onNavigate,
   unreadAlertsCount,
   researcherName,
+  accessLevel,
   apiSimulation,
   onToggleApiError,
   children,
@@ -127,7 +129,9 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
                 onClick={() => onNavigate('profile')}
               >
                 <User size={13} />
-                <span>{researcherName.split(' ')[0]}</span>
+                <span>
+                  {researcherName.split(' ')[0]} · {accessLevel === 'admin' ? 'Admin' : 'User'}
+                </span>
               </button>
             </div>
           </div>

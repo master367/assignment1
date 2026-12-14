@@ -228,6 +228,7 @@ export function createResearcherProfile(role: ResearcherRole): ResearcherProfile
     id: `USR-${role.slice(0, 3).toUpperCase()}`,
     name: nameByRole[role],
     role,
+    accessLevel: role === 'Fleet Safety Operator' ? 'user' : 'admin',
     organization: 'Edge Telemetry Team',
     thesisTrack: 'Fleet drowsiness & time-series signal monitoring',
     email: emailByRole[role],

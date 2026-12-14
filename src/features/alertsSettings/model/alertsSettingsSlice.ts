@@ -21,7 +21,7 @@ export interface AlertsSettingsState {
 const initialState: AlertsSettingsState = {
   alerts: [],
   settings: { ...INITIAL_SETTINGS },
-  apiSimulation: { latencyMs: 320, simulateError: false },
+  apiSimulation: { latencyMs: 450, simulateError: false },
   status: 'idle',
   settingsSaving: false,
   error: null,

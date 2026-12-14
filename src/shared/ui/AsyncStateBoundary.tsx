@@ -14,12 +14,11 @@ interface AsyncStateBoundaryProps {
 export const AsyncStateBoundary: React.FC<AsyncStateBoundaryProps> = ({
   status,
   error,
-  hasData,
   onRetry,
   loadingLabel = 'Loading...',
   children,
 }) => {
-  if (status === 'loading' && !hasData) {
+  if (status === 'loading') {
     return (
       <div className="async-skeleton-wrap" role="status" aria-live="polite">
         <div className="async-loading-banner">
@@ -58,15 +57,5 @@ export const AsyncStateBoundary: React.FC<AsyncStateBoundaryProps> = ({
     );
   }
 
-  return (
-    <div className="async-content-shell">
-      {status === 'loading' && hasData && (
-        <div className="async-inline-refresh" role="status">
-          <RefreshCw className="spin" size={13} />
-          <span>{loadingLabel}</span>
-        </div>
-      )}
-      {children}
-    </div>
-  );
+  return <div className="async-content-shell">{children}</div>;
 };

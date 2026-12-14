@@ -47,7 +47,7 @@ export interface IEdgeApiService {
 
 export class EdgeApiService implements IEdgeApiService {
   private simulationConfig: ApiSimulationConfig = {
-    latencyMs: 320,
+    latencyMs: 450,
     simulateError: false,
   };
 

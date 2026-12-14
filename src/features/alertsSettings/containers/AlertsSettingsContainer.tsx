@@ -31,6 +31,7 @@ export const AlertsSettingsContainer: React.FC<AlertsSettingsContainerProps> = (
   const { alerts, settings, apiSimulation, status, settingsSaving, error } = useAppSelector(
     (state) => state.alertsSettings
   );
+  const isAdmin = useAppSelector((state) => state.auth.profile.accessLevel === 'admin');
   const unreadCount = useAppSelector(selectUnreadAlertsCount);
 
   useEffect(() => {
@@ -88,6 +89,7 @@ export const AlertsSettingsContainer: React.FC<AlertsSettingsContainerProps> = (
           settings={settings}
           apiSimulation={apiSimulation}
           isSaving={settingsSaving}
+          isAdmin={isAdmin}
           onChangeSetting={handleChangeSetting}
           onPersistSettings={handlePersistSettings}
           onResetDefaults={handleResetDefaults}

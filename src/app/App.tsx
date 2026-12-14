@@ -49,6 +49,7 @@ const AppWorkspace: React.FC = () => {
         selectedNodeName={selectedNode?.name ?? 'EDGE-ESP32S3-03'}
         researcherName={profile.name}
         researcherRole={profile.role}
+        accessLevel={profile.accessLevel}
         apiSimulation={apiSimulation}
         onToggleApiError={handleToggleApiError}
       >

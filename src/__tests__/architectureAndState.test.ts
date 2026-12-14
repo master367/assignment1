@@ -7,6 +7,7 @@ import {
   selectUnreadAlertsCount,
   updateSettingsLocal,
 } from '@/features/alertsSettings';
+import { loginResearcherAsync } from '@/features/auth';
 import { fetchDashboardAsync } from '@/features/dashboard';
 import {
   deployNodeModelAsync,
@@ -142,5 +143,17 @@ describe('EdgeDrowse Modular Architecture & Async State Management', () => {
     expect(strictMetrics.thresholdBreachCount).toBeGreaterThanOrEqual(
       relaxedMetrics.thresholdBreachCount
     );
+  });
+
+  it('assigns distinct Admin and User access levels across authenticated roles', async () => {
+    const api = new EdgeApiService();
+    api.setSimulationConfig({ latencyMs: 5, simulateError: false });
+    const store = createAppStore(api);
+
+    await store.dispatch(loginResearcherAsync('Lead ML Researcher'));
+    expect(store.getState().auth.profile.accessLevel).toBe('admin');
+
+    await store.dispatch(loginResearcherAsync('Fleet Safety Operator'));
+    expect(store.getState().auth.profile.accessLevel).toBe('user');
   });
 });

@@ -91,10 +91,13 @@ export interface ApiSimulationConfig {
   simulateError: boolean;
 }
 
+export type AccessLevel = 'admin' | 'user';
+
 export interface ResearcherProfile {
   id: string;
   name: string;
   role: ResearcherRole;
+  accessLevel: AccessLevel;
   organization: string;
   thesisTrack: string;
   email: string;

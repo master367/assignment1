@@ -66,7 +66,11 @@ export const ProfilePresenter: React.FC<ProfilePresenterProps> = ({
         <Panel
           title="Account details"
           subtitle="Update your name, email, and team information"
-          actions={<Badge tone="info">{profile.role}</Badge>}
+          actions={
+            <Badge tone={profile.accessLevel === 'admin' ? 'info' : 'neutral'}>
+              {profile.accessLevel} · {profile.role}
+            </Badge>
+          }
         >
           <form className="form-stack" onSubmit={handleSubmit}>
             <label className="field">
@@ -138,6 +142,7 @@ export const ProfilePresenter: React.FC<ProfilePresenterProps> = ({
             <div className="role-switch-list">
               {ROLES.map((role) => {
                 const active = profile.role === role;
+                const level = role === 'Fleet Safety Operator' ? 'User' : 'Admin';
                 return (
                   <button
                     key={role}
@@ -146,7 +151,10 @@ export const ProfilePresenter: React.FC<ProfilePresenterProps> = ({
                     className={`role-switch-btn ${active ? 'active' : ''}`}
                     onClick={() => onSwitchRole(role)}
                   >
-                    <span>{role}</span>
+                    <span className="row-gap-sm">
+                      <span>{role}</span>
+                      <Badge tone={level === 'Admin' ? 'info' : 'neutral'}>{level}</Badge>
+                    </span>
                     {active && <Badge tone="success">Active</Badge>}
                   </button>
                 );

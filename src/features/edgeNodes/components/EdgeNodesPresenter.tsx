@@ -15,6 +15,7 @@ interface EdgeNodesPresenterProps {
   nodes: EdgeNode[];
   selectedNodeId: string;
   busyNodeId: string | null;
+  isAdmin: boolean;
   onSelectNode: (nodeId: string) => void;
   onDeployModel: (nodeId: string, modelId: EdgeModelId) => void;
   onCalibrateNode: (nodeId: string) => void;
@@ -36,6 +37,7 @@ export const EdgeNodesPresenter: React.FC<EdgeNodesPresenterProps> = ({
   nodes,
   selectedNodeId,
   busyNodeId,
+  isAdmin,
   onSelectNode,
   onDeployModel,
   onCalibrateNode,
@@ -81,14 +83,18 @@ export const EdgeNodesPresenter: React.FC<EdgeNodesPresenterProps> = ({
             <RefreshCw size={13} />
             Refresh
           </button>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={() => setShowForm((v) => !v)}
-          >
-            <Plus size={13} />
-            {showForm ? 'Cancel' : 'Add device'}
-          </button>
+          {isAdmin ? (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => setShowForm((v) => !v)}
+            >
+              <Plus size={13} />
+              {showForm ? 'Cancel' : 'Add device'}
+            </button>
+          ) : (
+            <Badge tone="neutral">Read-only (User)</Badge>
+          )}
         </div>
       </div>
 
@@ -242,7 +248,7 @@ export const EdgeNodesPresenter: React.FC<EdgeNodesPresenterProps> = ({
                   <label className="field">
                     <span>Model</span>
                     <select
-                      disabled={isBusy}
+                      disabled={!isAdmin || isBusy}
                       value={node.activeModel}
                       onChange={(e) =>
                         onDeployModel(node.id, e.target.value as EdgeModelId)
@@ -263,7 +269,7 @@ export const EdgeNodesPresenter: React.FC<EdgeNodesPresenterProps> = ({
                 >
                   <button
                     type="button"
-                    disabled={isBusy}
+                    disabled={!isAdmin || isBusy}
                     className="btn btn-ghost btn-sm"
                     onClick={() => onCalibrateNode(node.id)}
                   >

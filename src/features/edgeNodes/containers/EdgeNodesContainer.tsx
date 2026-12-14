@@ -27,6 +27,7 @@ export const EdgeNodesContainer: React.FC<EdgeNodesContainerProps> = ({
   const { nodes, selectedNodeId, busyNodeId, status, error } = useAppSelector(
     (state) => state.edgeNodes
   );
+  const isAdmin = useAppSelector((state) => state.auth.profile.accessLevel === 'admin');
 
   useEffect(() => {
     if (status === 'idle') {
@@ -89,6 +90,7 @@ export const EdgeNodesContainer: React.FC<EdgeNodesContainerProps> = ({
         nodes={nodes}
         selectedNodeId={selectedNodeId}
         busyNodeId={busyNodeId}
+        isAdmin={isAdmin}
         onSelectNode={(id) => dispatch(selectEdgeNode(id))}
         onDeployModel={handleDeployModel}
         onCalibrateNode={handleCalibrateNode}

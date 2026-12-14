@@ -6,6 +6,7 @@ interface SettingsFormPresenterProps {
   settings: DetectionSettings;
   apiSimulation: ApiSimulationConfig;
   isSaving: boolean;
+  isAdmin: boolean;
   onChangeSetting: (patch: Partial<DetectionSettings>) => void;
   onPersistSettings: () => void;
   onResetDefaults: () => void;
@@ -16,6 +17,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
   settings,
   apiSimulation,
   isSaving,
+  isAdmin,
   onChangeSetting,
   onPersistSettings,
   onResetDefaults,
@@ -25,7 +27,12 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
     <div className="stack-lg reveal-2">
       <Panel
         title="Detection thresholds"
-        subtitle="Changes apply immediately to live telemetry charts"
+        subtitle={
+          isAdmin
+            ? 'Changes apply immediately to live telemetry charts'
+            : 'Read-only in standard User mode (switch to Admin in Profile to edit)'
+        }
+        actions={!isAdmin ? <Badge tone="neutral">Admin required</Badge> : undefined}
       >
         <div className="form-stack">
           <div className="range-field">
@@ -35,6 +42,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
             </div>
             <input
               type="range"
+              disabled={!isAdmin}
               min={0.4}
               max={0.9}
               step={0.02}
@@ -52,6 +60,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
             </div>
             <input
               type="range"
+              disabled={!isAdmin}
               min={0.14}
               max={0.28}
               step={0.01}
@@ -67,6 +76,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
             </div>
             <input
               type="range"
+              disabled={!isAdmin}
               min={12}
               max={45}
               step={1}
@@ -82,6 +92,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
                 <button
                   key={sec}
                   type="button"
+                  disabled={!isAdmin}
                   className={`seg-btn ${settings.windowSizeSec === sec ? 'active' : ''}`}
                   onClick={() => onChangeSetting({ windowSizeSec: sec })}
                 >
@@ -94,6 +105,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
           <label className="toggle-row">
             <input
               type="checkbox"
+              disabled={!isAdmin}
               checked={settings.enableEmaSmoothing}
               onChange={(e) => onChangeSetting({ enableEmaSmoothing: e.target.checked })}
             />
@@ -106,6 +118,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
           <label className="toggle-row">
             <input
               type="checkbox"
+              disabled={!isAdmin}
               checked={settings.autoAlertOnStream}
               onChange={(e) => onChangeSetting({ autoAlertOnStream: e.target.checked })}
             />
@@ -119,7 +132,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
             <button
               type="button"
               className="btn btn-primary btn-sm"
-              disabled={isSaving}
+              disabled={!isAdmin || isSaving}
               onClick={onPersistSettings}
             >
               <Save size={13} />
@@ -128,6 +141,7 @@ export const SettingsFormPresenter: React.FC<SettingsFormPresenterProps> = ({
             <button
               type="button"
               className="btn btn-ghost btn-sm"
+              disabled={!isAdmin}
               onClick={() => {
                 onChangeSetting(INITIAL_SETTINGS);
                 onResetDefaults();
